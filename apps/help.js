@@ -3,36 +3,28 @@ import { Config, common, Plugin_Path, Plugin_Name, Version } from '#components'
 import { Buttons } from '#model'
 
 const HELP_CONFIG = {
-	title: 'QBot帮助',
-	columns: 2,
+	title: 'QBot 帮助',
+	columns: 3,
 	theme: {
-		menu: '[QBot插件] Yunzai-Bot&QBot-Plugin',
+		menu: 'QBOT OPEN PLATFORM',
 		mode: 'light',
-		bgImage: `${Plugin_Path}/resources/help/theme/default/main.jpg`,
-		font: `${Plugin_Path}/resources/font/font.woff`,
-		bgColor: '#fdf7f9',
-		color: '#3f2e36',
-		desc: '#705b64',
+		bgImage: './resources/help/theme/default/main.jpg',
+		font: './resources/font/font.woff',
+		bgColor: '#fdf5f8',
+		color: '#3a2630',
+		desc: '#7a616d',
 		accent: '#d94f70',
-		muted: '#765f69',
-		panel: 'rgba(255, 255, 255, .78)',
-		blur: 6,
-		panelBorder: 'rgba(255, 255, 255, .88)',
-		panelShadow: '0 18px 45px -20px rgba(126, 55, 78, .28)',
-		headBg: 'rgba(255, 230, 237, .82)',
-		groupLine: 'rgba(217, 79, 112, .28)',
-		row1: 'rgba(255, 255, 255, .68)',
-		row2: 'rgba(255, 239, 244, .76)',
-		itemBorder: 'rgba(190, 90, 119, .14)',
-		markColor: '#d94f70',
-		ringColor: 'rgba(217, 79, 112, .22)',
+		muted: '#8c727e',
+		panel: 'rgba(255, 250, 252, 0.8)',
+		blur: 14,
+		panelBorder: 'rgba(255, 255, 255, 0.82)',
+		panelShadow: '0 20px 50px -22px rgba(152, 52, 84, 0.24)',
+		row1: 'rgba(255, 255, 255, 0.92)',
+		row2: 'rgba(255, 255, 255, 0.92)',
+		footBorder: 'rgba(217, 79, 112, 0.16)',
 		styles: {
-			menu: { color: '#a43d5b', size: '20px' },
-			title: { color: '#a83255', size: '50px' },
-			group: { color: '#b43b5d', size: '18px' },
-			item: { color: '#3f2e36', size: '16px' },
-			desc: { color: '#705b64', size: '13px' },
-			footer: { color: '#684c57', size: '14px', shadow: '0 1px 1px #fff' }
+			title: { color: '#422330' },
+			group: { color: '#422330' }
 		}
 	}
 }
@@ -40,10 +32,12 @@ const HELP_CONFIG = {
 const HELP_LIST = [
 	{
 		name: '登录类',
+		desc: '开放平台账号接入',
 		list: [{ name: '#QBot登录', desc: '登录开放平台' }]
 	},
 	{
 		name: '功能类',
+		desc: '列表、通知、订阅与配置管理',
 		list: [
 			{ name: '#QBot列表', desc: '开放平台列表' },
 			{ name: '#QBot通知', desc: '开放平台通知' },
@@ -58,10 +52,12 @@ const HELP_LIST = [
 	},
 	{
 		name: '统计类',
+		desc: '活跃用户与群聊概览',
 		list: [{ name: '#QBot[用户|群聊]统计', desc: '机器人用户和群聊统计，方括号内容可选' }]
 	},
 	{
 		name: '插件管理',
+		desc: '帮助、版本与更新维护',
 		list: [
 			{ name: '#QBot帮助', desc: '显示本帮助菜单' },
 			{ name: '#QBot[插件]版本', desc: '查看插件版本和更新记录，方括号内容可选' },
@@ -87,7 +83,9 @@ export class help extends plugin {
 	}
 
 	async help(e) {
-		const defaultFooter = `Created By ${Version.name} ${Version.yunzai} & ${Plugin_Name} ${Version.ver || ''} & @02`
+		const left = [Version.name, Version.yunzai].filter(Boolean).join(' ')
+		const right = [Plugin_Name, Version.ver].filter(Boolean).join(' ')
+		const defaultFooter = `Created By ${left} & ${right} & @02`
 		const theme = {
 			...HELP_CONFIG.theme,
 			footer: defaultFooter
